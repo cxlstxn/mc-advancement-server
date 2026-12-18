@@ -16,12 +16,22 @@ public class ServerQueue {
 
         String username = data.get("username").getAsString();
 
-        if (clientQueue.offer(new Client(conn, username))) {
-            System.out.println("Queue: " + clientQueue.size());
-            queuePlayersIfEnough();
-        } else {
+        boolean alreadyQueued = clientQueue.stream()
+                .anyMatch(c -> c.connection == conn || c.username.equals(username));
+
+        if (alreadyQueued) {
             System.out.println(username + " is already in the queue");
+            return;
         }
+
+        if (AdvancementGame.getSession(conn) != null) {
+            System.out.println(username + " is already in a game");
+            return;
+        }
+
+        clientQueue.offer(new Client(conn, username));
+        System.out.println("Queue: " + clientQueue.size());
+        queuePlayersIfEnough();
     }
 
     public static void removeFromQueue(WebSocket conn) {

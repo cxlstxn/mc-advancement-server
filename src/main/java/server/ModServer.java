@@ -41,6 +41,7 @@ public class ModServer extends WebSocketServer {
                     ServerQueue.addToQueue(conn, packet.data());
                 }
                 case PacketType.WORLD_LOADED -> {
+                    System.out.println("loaded");
                     GameSession session = AdvancementGame.getSession(conn);
                     if (session == null) return;
                     synchronized (session) {
@@ -70,6 +71,7 @@ public class ModServer extends WebSocketServer {
     @Override
     public void onClose(WebSocket conn, int code, String reason, boolean remote) {
         ServerQueue.removeFromQueue(conn);
+        AdvancementGame.handleDisconnect(conn);
         System.out.println("Client disconnected");
     }
 

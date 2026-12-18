@@ -36,11 +36,25 @@ public class AdvancementGame {
 
     public static void removeSession(WebSocket conn) {
         GameSession session = sessions.get(conn);
+        if (session == null) return;
+        sessions.remove(session.clientA.connection, session);
+        sessions.remove(session.clientB.connection, session);
+    }
 
-        if (session != null) {
-            sessions.remove(session.clientA.connection, session);
-            sessions.remove(session.clientB.connection, session);
+    public static void handleDisconnect(WebSocket conn) {
+        GameSession session = sessions.get(conn);
+        if (session == null) return;
+
+        Client winner = (session.clientA.connection == conn) ? session.clientB : session.clientA;
+
+        if (winner.connection.isOpen()) {
+            winner.connection.send(Packet.create(
+                    PacketType.GAME_END,
+                    Map.of("username", winner.username)
+            ).toJson());
         }
+
+        removeSession(conn);
     }
 
     public static void startGame(GameSession session) {
