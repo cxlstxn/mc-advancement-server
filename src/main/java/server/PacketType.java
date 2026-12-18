@@ -7,5 +7,6 @@ public enum PacketType {
     NOTIFICATION,
     PLAYER_UPDATE,
     PING,
-    PONG
+    PONG,
+    QUEUE_REQUEST
 }

@@ -32,6 +32,9 @@ public class ModServer extends WebSocketServer {
                     System.out.println(message);
                     broadcast(packet.toJson());
                 }
+                case PacketType.QUEUE_REQUEST -> {
+                    System.out.println(message);
+                }
                 default -> {
                     System.out.println("Unsupported Packet Type");
                 }
