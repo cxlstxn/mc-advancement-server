@@ -1,5 +1,6 @@
 package server;
 
+import com.google.gson.JsonObject;
 import org.java_websocket.WebSocket;
 
 import java.util.Map;
@@ -39,5 +40,19 @@ public class AdvancementGame {
             sessions.remove(session.clientA.connection, session);
             sessions.remove(session.clientB.connection, session);
         }
+    }
+
+    public static void startGame(GameSession session) {
+        String id = session.advancement.get("id").getAsString();
+        String title = session.advancement.get("title").getAsString();
+        String description = session.advancement.get("description").getAsString();
+
+        session.broadcast(Packet.create(
+                PacketType.GAME_START,
+                    Map.of("id", id,
+                            "title", title,
+                            "description", description
+                    )
+        ));
     }
 }

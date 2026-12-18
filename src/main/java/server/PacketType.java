@@ -4,5 +4,6 @@ public enum PacketType {
     CHAT_MESSAGE,
     QUEUE_REQUEST,
     GAME_QUEUED,
-    WORLD_LOADED
+    WORLD_LOADED,
+    GAME_START
 }

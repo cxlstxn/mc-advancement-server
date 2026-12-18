@@ -12,5 +12,14 @@
         "username": "Steve"
       }
     }
+    {
+      "type": "GAME_STARTED",
+      "data": {
+        "id": "",
+        "title": "",
+        "description": ""
+      }
+    }
+
   }
 }

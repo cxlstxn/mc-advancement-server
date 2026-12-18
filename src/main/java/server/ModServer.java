@@ -37,7 +37,23 @@ public class ModServer extends WebSocketServer {
                     System.out.println(packet);
                     broadcast(packet.toJson());
                 }
-                case PacketType.QUEUE_REQUEST -> ServerQueue.addToQueue(conn, packet.data());
+                case PacketType.QUEUE_REQUEST -> {
+                    ServerQueue.addToQueue(conn, packet.data());
+                }
+                case PacketType.WORLD_LOADED -> {
+                    GameSession session = AdvancementGame.getSession(conn);
+                    if (session == null) return;
+                    synchronized (session) {
+                        if (session.clientA.connection == conn) {
+                            session.clientALoaded = true;
+                        } else if (session.clientB.connection == conn) {
+                            session.clientBLoaded = true;
+                        }
+                        if (session.clientALoaded && session.clientBLoaded) {
+                            AdvancementGame.startGame(session);
+                        }
+                    }
+                }
                 default -> {
                     System.out.println("Unsupported Packet Type");
                 }
