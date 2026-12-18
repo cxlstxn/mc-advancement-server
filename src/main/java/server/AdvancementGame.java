@@ -57,4 +57,12 @@ public class AdvancementGame {
         ));
     }
 
+    public static void EndGame(WebSocket conn, GameSession session) {
+        String username = session.getClient(conn).username;
+        session.broadcast(Packet.create(
+                PacketType.GAME_END,
+                Map.of("username", username)
+        ));
+        removeSession(conn);
+    }
 }

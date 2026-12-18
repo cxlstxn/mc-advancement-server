@@ -5,5 +5,6 @@ public enum PacketType {
     QUEUE_REQUEST,
     GAME_QUEUED,
     WORLD_LOADED,
-    GAME_START
+    GAME_START,
+    GAME_END
 }

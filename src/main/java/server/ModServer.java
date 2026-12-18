@@ -54,6 +54,10 @@ public class ModServer extends WebSocketServer {
                         }
                     }
                 }
+                case PacketType.GAME_END -> {
+                    GameSession session = AdvancementGame.getSession(conn);
+                    AdvancementGame.EndGame(conn, session);
+                }
                 default -> {
                     System.out.println("Unsupported Packet Type");
                 }

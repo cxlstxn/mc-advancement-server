@@ -1,6 +1,7 @@
 package server;
 
 import com.google.gson.JsonObject;
+import org.java_websocket.WebSocket;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -23,6 +24,13 @@ public class GameSession {
         this.seed = String.valueOf(ThreadLocalRandom.current().nextLong());
 
     }
+
+    public Client getClient(WebSocket conn) {
+        if (clientA.connection == conn) return clientA;
+        if (clientB.connection == conn) return clientB;
+        return null;
+    }
+
 
     public void broadcast(Packet packet) {
         clientA.connection.send(packet.toJson());
