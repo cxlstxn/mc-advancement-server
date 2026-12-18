@@ -3,12 +3,14 @@ package server;
 import com.google.gson.JsonObject;
 
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class GameSession {
     public final UUID sessionId;
     public final Client clientA;
     public final Client clientB;
     public final JsonObject advancement;
+    public final String seed;
 
     public boolean clientALoaded = false;
     public boolean clientBLoaded = false;
@@ -18,6 +20,8 @@ public class GameSession {
         this.clientA = clientA;
         this.clientB = clientB;
         this.advancement = AdvancementManager.getRandomAdvancement();
+        this.seed = String.valueOf(ThreadLocalRandom.current().nextLong());
+
     }
 
     public void broadcast(Packet packet) {

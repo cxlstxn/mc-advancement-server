@@ -22,7 +22,8 @@ public class AdvancementGame {
                 Map.of(
                         "sessionId", session.sessionId.toString(),
                         "playerA", clientA.username,
-                        "playerB", clientB.username
+                        "playerB", clientB.username,
+                        "seed", session.seed
                 )
         ));
 
@@ -55,4 +56,5 @@ public class AdvancementGame {
                     )
         ));
     }
+
 }
