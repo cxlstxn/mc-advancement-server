@@ -1,8 +1,43 @@
 package server;
 
+import org.java_websocket.WebSocket;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 public class AdvancementGame {
 
-    public static void loadClients(Client clientA, Client clientB) {
+    private static final Map<WebSocket, GameSession> sessions =
+            new ConcurrentHashMap<>();
 
+    public static void loadClients(Client clientA, Client clientB) {
+        GameSession session = new GameSession(clientA, clientB);
+
+        sessions.put(clientA.connection, session);
+        sessions.put(clientB.connection, session);
+
+        session.broadcast(Packet.create(
+                PacketType.GAME_QUEUED,
+                Map.of(
+                        "sessionId", session.sessionId.toString(),
+                        "playerA", clientA.username,
+                        "playerB", clientB.username
+                )
+        ));
+
+        System.out.println("Created session: " + session.sessionId);
+    }
+
+    public static GameSession getSession(WebSocket conn) {
+        return sessions.get(conn);
+    }
+
+    public static void removeSession(WebSocket conn) {
+        GameSession session = sessions.get(conn);
+
+        if (session != null) {
+            sessions.remove(session.clientA.connection, session);
+            sessions.remove(session.clientB.connection, session);
+        }
     }
 }
