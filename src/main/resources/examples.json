@@ -1,0 +1,7 @@
+{
+  "type": "CHAT_MESSAGE",
+  "data": {
+    "username": "Steve",
+    "message": "Hello world!"
+  }
+}
