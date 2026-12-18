@@ -37,8 +37,7 @@ public class ModServer extends WebSocketServer {
                     System.out.println(packet);
                     broadcast(packet.toJson());
                 }
-                case PacketType.QUEUE_REQUEST -> addToQueue(conn, packet.data());
-
+                case PacketType.QUEUE_REQUEST -> ServerQueue.addToQueue(conn, packet.data());
                 default -> {
                     System.out.println("Unsupported Packet Type");
                 }
@@ -48,25 +47,10 @@ public class ModServer extends WebSocketServer {
         }
     }
 
-    private void addToQueue(WebSocket conn, JsonObject data) {
-        if (!data.has("username")) {
-            System.err.println("Queue request missing username");
-            return;
-        }
-
-        String username = data.get("username").getAsString();
-
-        if (clientQueue.putIfAbsent(conn, username) == null) {
-            System.out.println("Queue: " + clientQueue.values());
-        } else {
-            System.out.println(username + " is already in the queue");
-        }
-    }
-
     @Override
     public void onClose(WebSocket conn, int code, String reason, boolean remote) {
-        String username = clientQueue.remove(conn);
-        System.out.println("Client disconnected: " + username);
+        ServerQueue.removeFromQueue(conn);
+        System.out.println("Client disconnected");
     }
 
     @Override
