@@ -1,7 +1,16 @@
 {
-  "type": "CHAT_MESSAGE",
-  "data": {
-    "username": "Steve",
-    "message": "Hello world!"
+  {
+    "type": "CHAT_MESSAGE",
+    "data": {
+      "username": "Steve",
+      "message": "Hello world!"
+    },
+    {
+      "type": "QUEUE_REQUEST",
+      "data": {
+        "ClientId": "1231131",
+        "username": "Steve"
+      }
+    }
   }
 }

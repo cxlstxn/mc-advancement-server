@@ -1,12 +1,17 @@
 package server;
 
+import com.google.gson.JsonObject;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
 
 import java.net.InetSocketAddress;
+import java.util.*;
 
 public class ModServer extends WebSocketServer {
+
+    private final Map<WebSocket, String> clientQueue =
+            Collections.synchronizedMap(new LinkedHashMap<>());
 
     public ModServer(int port) {
         super(new InetSocketAddress("127.0.0.1", port));
@@ -29,12 +34,11 @@ public class ModServer extends WebSocketServer {
 
             switch(packet.type()) {
                 case PacketType.CHAT_MESSAGE -> {
-                    System.out.println(message);
+                    System.out.println(packet);
                     broadcast(packet.toJson());
                 }
-                case PacketType.QUEUE_REQUEST -> {
-                    System.out.println(message);
-                }
+                case PacketType.QUEUE_REQUEST -> addToQueue(conn, packet.data());
+
                 default -> {
                     System.out.println("Unsupported Packet Type");
                 }
@@ -44,10 +48,25 @@ public class ModServer extends WebSocketServer {
         }
     }
 
+    private void addToQueue(WebSocket conn, JsonObject data) {
+        if (!data.has("username")) {
+            System.err.println("Queue request missing username");
+            return;
+        }
+
+        String username = data.get("username").getAsString();
+
+        if (clientQueue.putIfAbsent(conn, username) == null) {
+            System.out.println("Queue: " + clientQueue.values());
+        } else {
+            System.out.println(username + " is already in the queue");
+        }
+    }
+
     @Override
-    public void onClose(WebSocket conn, int code,
-                        String reason, boolean remote) {
-        System.out.println("Client disconnected!");
+    public void onClose(WebSocket conn, int code, String reason, boolean remote) {
+        String username = clientQueue.remove(conn);
+        System.out.println("Client disconnected: " + username);
     }
 
     @Override
